@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `5fecc815a55d70be75ee3a3e9603985e89ff7792`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3b48ab15c601bb152065c5373bdc25acc65206f1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为协作周期摘要聚合器，在时间窗 [since, until] 内统计事件总数与去重独立参与作者数，拒绝倒置时间窗。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为时间窗边界、多作者去重与倒置时间窗共 16 组周期摘要验证。
-- 契约文件 SHA-256 为 `c4dfd2b9599c43050ae6d4dac6dde2db0ece588ca2e0de3353320d5e80d06a8e`。
+- 契约文件 SHA-256 为 `681f04f83d61aeb8759bb5b79bcd151489be0775e359bb218371fe8f4777f96e`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `            if !core::has_author(uniq[..], ucnt, authors[i]) {` 改为 `            if true {` 后，第 5 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `            if !collab_digest_core::has_author(uniq[..], ucnt, authors[i]) {` 改为 `            if true {` 后，第 5 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

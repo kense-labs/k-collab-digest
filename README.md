@@ -1,6 +1,6 @@
 # k-collab-digest
 
-K1913 · 周期摘要生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1913 · 周期摘要生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 协作周期摘要聚合器，在时间窗 [since, until] 内统计事件总数与去重独立参与作者数，拒绝倒置时间窗。
 
@@ -11,7 +11,7 @@ K1913 · 周期摘要生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_digest;`：
 
 ```sh
-k add kense-labs/k-collab-digest --version "^0.1.0"
+k add kense-labs/k-collab-digest --version "^0.1.1"
 k lock
 k audit
 ```
