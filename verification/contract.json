@@ -1,0 +1,8 @@
+{
+  "scope": "协作周期摘要聚合器，在时间窗 [since, until] 内统计事件总数与去重独立参与作者数，拒绝倒置时间窗。",
+  "domain": "时间窗边界、多作者去重与倒置时间窗共 16 组周期摘要验证。",
+  "mutant": [
+    "            if !core::has_author(uniq[..], ucnt, authors[i]) {",
+    "            if true {"
+  ]
+}
