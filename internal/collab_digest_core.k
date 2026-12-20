@@ -1,4 +1,4 @@
-namespace core;
+namespace collab_digest_core;
 
 import std;
 

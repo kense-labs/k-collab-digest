@@ -1,7 +1,7 @@
 namespace collab_digest;
 
 import std;
-import .internal.core;
+import .internal.collab_digest_core;
 
 struct DigestSummary {
     ok:             bool = false,
@@ -25,7 +25,7 @@ fn summarize(ts: const i64[:], authors: const i64[:], n: i64, since_ts: i64, unt
     for i in 0..n {
         if ts[i] >= since_ts && ts[i] <= until_ts {
             ecnt += 1;
-            if !core::has_author(uniq[..], ucnt, authors[i]) {
+            if !collab_digest_core::has_author(uniq[..], ucnt, authors[i]) {
                 uniq[ucnt] = authors[i];
                 ucnt += 1;
             }
