@@ -10,12 +10,12 @@ struct DigestSummary {
     unique_authors: i64  = 0,
 }
 
-fn digest_diagnostic(rc: i64) -> const u8[:] {
+inline fn digest_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid_digest_window";
 }
 
-fn summarize(ts: const i64[:], authors: const i64[:], n: i64, since_ts: i64, until_ts: i64) -> DigestSummary {
+inline fn summarize(ts: const i64[:], authors: const i64[:], n: i64, since_ts: i64, until_ts: i64) -> DigestSummary {
     if since_ts < 0 || until_ts < since_ts || n < 0 || n > 16 || n > ts.len || n > authors.len {
         return DigestSummary { ok: false, rc: 1, .. };
     }
